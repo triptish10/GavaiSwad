@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<footer class="gavai-footer" th:fragment="footer">
+    <div class="footer-content">
+        <span>© 2026 Gavai Swad</span>
+        <span class="footer-divider">|</span>
+        <span>Fresh &amp; Traditional Homemade Products</span>
+    </div>
+</footer>
+
+<style>
+.gavai-footer {
+    background: #f3ecdc;
+    color: #16241b;
+    border-top: 1px solid #d9cdb7;
+    padding: 16px 12px;
+    text-align: center;
+    margin-top: 0;
+}
+
+.footer-content {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: .3px;
+    line-height: 1.7;
+}
+
+.footer-divider {
+    color: #b4532f;
+    padding: 0 5px;
+}
+
+@media (max-width: 576px) {
+    .footer-content {
+        font-size: 11px;
+    }
+
+    .footer-divider {
+        display: none;
+    }
+
+    .footer-content span {
+        display: block;
+    }
+}
+</style>
+
+</footer>
+
+</body>
+</html>

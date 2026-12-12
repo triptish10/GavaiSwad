@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | Gavai Swad</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f8f4ec;
+            color: #294b35;
+            font-family: Arial, sans-serif;
+        }
+
+        .confirmation-card {
+            max-width: 600px;
+            margin: 90px auto;
+            padding: 45px 30px;
+            background: white;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .success-icon {
+            font-size: 65px;
+            color: #3b7b4b;
+        }
+
+        .btn-green {
+            background: #294b35;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+        }
+
+        .btn-green:hover {
+            background: #1d3626;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="confirmation-card">
+
+        <div class="success-icon">&#10004;</div>
+
+        <h1 class="mt-3">Order Placed Successfully!</h1>
+
+        <p class="text-muted mt-3">
+            Thank you for shopping with Gavai Swad.
+            Your order has been placed successfully.
+        </p>
+
+        <div class="mt-4 mb-4">
+            <p>
+                <strong>Order ID:</strong>
+                <span th:text="${orderId}">1</span>
+            </p>
+
+            <p>
+                <strong>Total Amount:</strong>
+                ₹<span th:text="${#numbers.formatDecimal(totalAmount, 1, 2)}">0.00</span>
+            </p>
+        </div>
+
+        <a th:href="@{/}" class="btn btn-green">
+            Continue Shopping
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

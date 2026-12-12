@@ -1,0 +1,12 @@
+.git
+target
+.settings
+.classpath
+.project
+.sts4-cache
+.idea
+.vscode
+*.log
+.env
+.env.*
+!*.env.example

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | Gavai Swad</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --green: #294b35;
+            --green-dark: #1f3929;
+            --green-soft: #e8f0e8;
+            --cream: #f7f2e8;
+            --gold: #c99c3d;
+            --ink: #26352a;
+            --muted: #777d74;
+            --line: #e9e5dc;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+        .page-wrap { max-width: 1120px; margin: 0 auto; padding: 52px 24px 72px; }
+        .page-heading {
+            display: flex; align-items: end; justify-content: space-between;
+            gap: 20px; margin-bottom: 30px;
+        }
+        .eyebrow {
+            color: #a46d31; font-size: 11px; font-weight: 800;
+            letter-spacing: .2em; text-transform: uppercase; margin-bottom: 9px;
+        }
+        .page-heading h1 {
+            color: var(--green); font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(34px, 5vw, 48px); font-weight: 600; letter-spacing: -.035em; margin: 0;
+        }
+        .page-heading p { color: var(--muted); margin: 8px 0 0; font-size: 15px; }
+        .continue-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 12px 19px; border: 1px solid var(--green); border-radius: 999px;
+            color: #fff; background: var(--green); font-size: 13px; font-weight: 700;
+            text-decoration: none; transition: .2s ease; white-space: nowrap;
+        }
+        .continue-btn:hover { color: #fff; background: var(--green-dark); transform: translateY(-1px); }
+
+        .order-card {
+            background: #fff; border: 1px solid rgba(41,75,53,.08); border-radius: 20px;
+            box-shadow: 0 12px 36px rgba(35,48,37,.055); overflow: hidden; margin-bottom: 24px;
+        }
+        .order-top {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 20px; padding: 23px 27px; border-bottom: 1px solid var(--line);
+            background: linear-gradient(110deg, #fff 0%, #fff 68%, #fbf8f0 100%);
+        }
+        .order-id-label { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+        .order-id { color: var(--green); font-family: Georgia, serif; font-size: 25px; margin: 3px 0 4px; }
+        .order-date { color: var(--muted); font-size: 13px; margin: 0; }
+        .status-chip {
+            display: inline-flex; align-items: center; gap: 7px; border-radius: 999px;
+            padding: 8px 13px; background: var(--green-soft); color: var(--green);
+            font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #4c9460; }
+        .order-content { padding: 25px 27px 27px; }
+        .section-label {
+            color: #8a7350; font-size: 10px; font-weight: 800;
+            letter-spacing: .18em; text-transform: uppercase; margin: 0 0 15px;
+        }
+        .item-list { border-top: 1px solid var(--line); }
+        .item-row {
+            display: grid; grid-template-columns: minmax(0, 1fr) 78px 112px 118px;
+            align-items: center; gap: 16px; padding: 17px 0; border-bottom: 1px solid var(--line);
+        }
+        .product-info { display: flex; align-items: center; gap: 16px; min-width: 0; }
+        .product-thumb, .product-placeholder {
+            width: 88px; height: 88px; flex: 0 0 88px; border-radius: 13px;
+            background: #f4efe5; border: 1px solid #eee8dc; object-fit: cover;
+        }
+        .product-placeholder { display: grid; place-items: center; color: #9b8b6a; font-size: 11px; font-weight: 800; letter-spacing: .06em; }
+        .product-name { color: var(--ink); font-size: 16px; font-weight: 750; line-height: 1.35; margin: 0 0 5px; }
+        .product-note { color: var(--muted); font-size: 12px; margin: 0; }
+        .item-meta-label { display: none; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+        .item-value { color: #38473b; font-size: 14px; font-weight: 650; }
+        .qty-pill { display: inline-flex; min-width: 34px; justify-content: center; padding: 6px 10px; background: #f5f2eb; border-radius: 999px; font-size: 12px; font-weight: 750; }
+        .subtotal { color: var(--green); font-weight: 800; text-align: right; }
+        .item-head {
+            display: grid; grid-template-columns: minmax(0, 1fr) 78px 112px 118px;
+            gap: 16px; padding: 0 0 10px; color: #999487; font-size: 10px;
+            font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+        }
+        .item-head span:last-child { text-align: right; }
+        .order-bottom {
+            display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch;
+            gap: 22px; margin-top: 22px;
+        }
+        .delivery-box { padding: 17px 19px; background: #f8f5ee; border: 1px solid #eee8dc; border-radius: 14px; }
+        .delivery-heading { display: flex; align-items: center; gap: 9px; color: var(--green); font-size: 13px; font-weight: 800; margin: 0 0 8px; }
+        .delivery-icon { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; background: #e8eee5; font-size: 14px; }
+        .delivery-address { color: #636a60; font-size: 13px; line-height: 1.65; margin: 0; overflow-wrap: anywhere; }
+        .delivery-muted { color: var(--muted); font-size: 13px; margin: 0; }
+        .total-box {
+            min-width: 190px; display: flex; flex-direction: column; justify-content: center;
+            padding: 17px 20px; border-radius: 14px; background: var(--green); color: #fff;
+        }
+        .total-label { color: rgba(255,255,255,.72); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+        .total-amount { color: #fff; font-family: Georgia, serif; font-size: 29px; margin-top: 5px; }
+        .empty-card { text-align: center; padding: 58px 24px; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
+        .empty-icon { width: 62px; height: 62px; margin: 0 auto 16px; display: grid; place-items: center; background: #edf2e9; border-radius: 50%; color: var(--green); font-size: 25px; }
+        .empty-card h2 { color: var(--green); font-family: Georgia, serif; font-size: 26px; }
+        .empty-card p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+
+        @media (max-width: 760px) {
+            .page-wrap { padding: 32px 15px 48px; }
+            .page-heading { align-items: flex-start; flex-direction: column; }
+            .order-top { padding: 19px; }
+            .order-content { padding: 20px 19px; }
+            .item-head { display: none; }
+            .item-row { grid-template-columns: minmax(0,1fr) auto; gap: 8px 14px; }
+            .product-info { grid-column: 1 / -1; }
+            .item-meta-label { display: block; }
+            .item-meta { display: flex; align-items: center; gap: 8px; }
+            .subtotal { text-align: left; }
+            .order-bottom { grid-template-columns: 1fr; }
+            .total-box { min-width: 0; }
+            .product-thumb, .product-placeholder { width: 76px; height: 76px; flex-basis: 76px; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+    <header class="page-heading">
+        <div>
+            <div class="eyebrow">A little goodness, delivered</div>
+            <h1>My Orders</h1>
+            <p>Your Gavai Swad order history, all in one place.</p>
+        </div>
+        <a th:href="@{/}" class="continue-btn">Continue shopping <span aria-hidden="true">&nbsp;→</span></a>
+    </header>
+
+    <div th:if="${#lists.isEmpty(orders)}" class="empty-card">
+        <div class="empty-icon">🛍</div>
+        <h2>No orders yet</h2>
+        <p>Your placed orders and their product details will appear here.</p>
+        <a th:href="@{/}" class="continue-btn">Explore products&nbsp; →</a>
+    </div>
+
+    <article th:each="order : ${orders}" class="order-card">
+        <div class="order-top">
+            <div>
+                <div class="order-id-label">Order reference</div>
+                <h2 class="order-id">#<span th:text="${order.orderId}"></span></h2>
+                <p class="order-date">Placed on <span th:text="${#temporals.format(order.orderDate, 'dd MMM yyyy, hh:mm a')}"></span></p>
+            </div>
+            <span class="status-chip"><span class="status-dot"></span><span th:text="${order.orderStatus}">PLACED</span></span>
+        </div>
+
+        <div class="order-content">
+            <h3 class="section-label">Your items</h3>
+            <div th:if="${order.orderItems != null and !order.orderItems.isEmpty()}">
+                <div class="item-head">
+                    <span>Product</span><span>Quantity</span><span>Unit price</span><span>Subtotal</span>
+                </div>
+                <div class="item-list">
+                    <div class="item-row" th:each="line : ${order.orderItems}">
+                        <div class="product-info">
+                            <img class="product-thumb"
+                                 th:if="${line.product != null and (line.product.productImageSm != null or line.product.productImageLg != null)}"
+                                 th:src="@{'/uploads/' + ${line.product.productImageSm != null ? line.product.productImageSm : line.product.productImageLg}}"
+                                 th:alt="${line.product.productName}"
+                                 loading="lazy"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+                            <div class="product-placeholder"
+                                 th:style="${line.product != null and (line.product.productImageSm != null or line.product.productImageLg != null)} ? 'display:none' : 'display:grid'">GAVAI<br>SWAD</div>
+                            <div style="min-width:0">
+                                <h4 class="product-name" th:text="${line.product != null ? line.product.productName : 'Product unavailable'}">Product</h4>
+                                <p class="product-note">Freshly packed with care</p>
+                            </div>
+                        </div>
+                        <div class="item-meta">
+                            <span class="item-meta-label">Qty</span>
+                            <span class="qty-pill" th:text="${line.quantity}">1</span>
+                        </div>
+                        <div class="item-meta">
+                            <span class="item-meta-label">Unit price</span>
+                            <span class="item-value">₹<span th:text="${#numbers.formatDecimal(line.unitPrice, 1, 2)}">0.00</span></span>
+                        </div>
+                        <div class="item-meta subtotal">
+                            <span class="item-meta-label">Subtotal</span>
+                            <span>₹<span th:text="${#numbers.formatDecimal(line.subtotal, 1, 2)}">0.00</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-bottom">
+                <section class="delivery-box">
+                    <h3 class="delivery-heading"><span class="delivery-icon">⌂</span> Delivery address</h3>
+                    <p class="delivery-address"
+                       th:if="${order.deliveryAddress != null and !#strings.isEmpty(order.deliveryAddress)}"
+                       th:text="${order.deliveryAddress}"></p>
+                    <p class="delivery-muted" th:if="${order.deliveryAddress == null or #strings.isEmpty(order.deliveryAddress)}">Address not available for this order.</p>
+                </section>
+                <section class="total-box">
+                    <div class="total-label">Order total</div>
+                    <div class="total-amount">₹<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}">0.00</span></div>
+                </section>
+            </div>
+        </div>
+    </article>
+</div>
+</body>
+</html>

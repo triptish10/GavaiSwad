@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<nav class="navbar navbar-expand-lg gavai-navbar" th:fragment="header">
+    <div class="container">
+
+        <a class="navbar-brand gavai-brand" th:href="@{/}">
+            <span class="brand-symbol">G</span>
+            <span>
+                <span class="brand-name">Gavai Swad</span>
+                <small class="brand-tagline">Asli Swad, Ghar Jaisa</small>
+            </span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#gavaiNavbar"
+                aria-controls="gavaiNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="gavaiNavbar">
+
+            <ul class="navbar-nav me-auto ms-lg-3">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/#products}">Shop All</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/#categories}">Categories</a>
+                </li>
+            </ul>
+
+            <form class="gavai-search my-2 my-lg-0"
+                  th:action="@{/products}" method="get" role="search">
+                <input type="search" name="keyword"
+                       placeholder="Search spices, pickles..."
+                       aria-label="Search products">
+                <button type="submit" aria-label="Search">⌕</button>
+            </form>
+
+            <ul class="navbar-nav align-items-lg-center ms-lg-3">
+
+                <th:block th:if="${session.customerId == null}">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/login}">Account</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-register" th:href="@{/register}">Join Us</a>
+                    </li>
+                </th:block>
+
+                <th:block th:if="${session.customerId != null}">
+                    <li class="nav-item">
+                        <span class="nav-link">
+                            Hi, <strong th:text="${session.customerName}">Customer</strong>
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/my-orders}">My Orders</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-register" th:href="@{/logout}">Logout</a>
+                    </li>
+                </th:block>
+
+                <li class="nav-item ms-lg-2">
+                    <a class="nav-link cart-link" th:href="@{/cart}">
+                        ♧ Cart
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+<style>
+.gavai-navbar {
+    background: #f3ecdc;
+    padding: 7px 0;
+    border-bottom: 1px solid #d9cdb7;
+}
+
+.gavai-navbar .container {
+    max-width: 1320px;
+}
+
+.gavai-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #16241b;
+    padding: 3px 5px;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.gavai-brand:hover {
+    color: #b4532f;
+}
+
+.brand-symbol {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #1e4632;
+    color: #f3ecdc;
+    font-family: Georgia, serif;
+    font-size: 19px;
+}
+
+.brand-name {
+    display: block;
+    font: bold 17px Georgia, serif;
+    line-height: 1.15;
+}
+
+.brand-tagline {
+    display: block;
+    font-size: 8px;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    color: #665e4e;
+}
+
+.gavai-navbar .navbar-nav {
+    gap: 2px;
+}
+
+.gavai-navbar .nav-link {
+    color: #16241b;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 10px;
+    white-space: nowrap;
+}
+
+.gavai-navbar .nav-link:hover {
+    color: #b4532f;
+}
+
+.gavai-search {
+    display: flex;
+    align-items: center;
+    background: #fffaf0;
+    border: 1px solid #d9cdb7;
+    border-radius: 3px;
+    overflow: hidden;
+    width: 205px;
+    min-width: 130px;
+}
+
+.gavai-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 12px;
+    color: #16241b;
+}
+
+.gavai-search button {
+    border: 0;
+    background: transparent;
+    padding: 5px 10px;
+    color: #1e4632;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.nav-register {
+    display: inline-block;
+    background: #1e4632;
+    color: #f3ecdc;
+    border-radius: 3px;
+    padding: 8px 12px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.nav-register:hover {
+    background: #b4532f;
+    color: white;
+}
+
+.cart-link {
+    font-weight: 700;
+}
+
+.gavai-navbar .navbar-toggler {
+    border: 1px solid #1e4632;
+    padding: 4px 7px;
+}
+
+.gavai-navbar .navbar-toggler-icon {
+    filter: brightness(0) saturate(100%);
+}
+
+@media (max-width: 1199px) {
+    .gavai-search {
+        width: 165px;
+    }
+
+    .gavai-navbar .nav-link {
+        padding-left: 6px;
+        padding-right: 6px;
+        font-size: 12px;
+    }
+
+    .brand-name {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 991px) {
+    .gavai-navbar .navbar-collapse {
+        padding-top: 12px;
+    }
+
+    .gavai-search {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    .gavai-navbar .navbar-nav {
+        align-items: stretch !important;
+        gap: 3px;
+    }
+
+    .gavai-navbar .nav-link {
+        padding: 9px 5px;
+    }
+
+    .nav-register {
+        margin: 5px 0;
+    }
+}
+</style>
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="sidebar">
+  <aside class="admin-sidebar">
+    <h5>ADMIN MENU</h5>
+    <a th:href="@{/admin/dashboard}">Dashboard</a>
+    <a th:href="@{/admin/category/show}">Manage Categories</a>
+    <a th:href="@{/admin/brand/show}">Manage Brands</a>
+    <a th:href="@{/admin/product/show}">Manage Products</a>
+    <a th:href="@{/admin/orders}">Manage Orders</a>
+    <form th:action="@{/admin/logout}" method="post" class="mt-3">
+      <button class="btn btn-outline-light w-100" type="submit">Logout</button>
+    </form>
+  </aside>
+  <style>
+    .admin-sidebar{width:230px;min-height:calc(100vh - 56px);position:fixed;top:56px;left:0;background:#212529;padding:20px;z-index:100}
+    .admin-sidebar h5{color:#fff;margin-bottom:18px}
+    .admin-sidebar a{display:block;color:#f8f9fa;text-decoration:none;padding:10px 12px;margin-bottom:7px;border-radius:4px}
+    .admin-sidebar a:hover{background:#3b4147}
+    @media(max-width:767px){.admin-sidebar{position:static;width:100%;min-height:auto;display:flex;flex-wrap:wrap;gap:6px}.admin-sidebar h5{width:100%}.admin-sidebar a{margin:0}}
+  </style>
+</div>
+</body>
+</html>

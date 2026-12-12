@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#16241b">
+    <meta name="description" content="Discover traditional homemade food and familiar flavours at Gavai Swad.">
+    <title>Gavai Swad | Asli Swad, Ghar Jaisa</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== OPTION 1: EDITORIAL / MAGAZINE ===== */
+        :root {
+            --paper: #f3ecdc;
+            --ink: #16241b;
+            --forest: #1f4630;
+            --clay: #b4532f;
+            --gold: #c79a3b;
+            --soft: #6d6a5c;
+            --hair: #cfc4aa;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        :focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
+        .wrap { max-width: 1320px; margin: 0 auto; padding: 0 28px; }
+        .display { font-family: 'Fraunces', Georgia, serif; }
+
+        .topline {
+            display: flex; justify-content: space-between; gap: 16px;
+            padding: 10px 28px; background: var(--ink); color: var(--paper);
+            font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+        }
+        .topline span:last-child { color: var(--gold); }
+
+        /* ---- Hero ---- */
+        .hero { border-bottom: 1px solid var(--ink); }
+        .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 48px; align-items: end; padding: 56px 0 0; }
+        .hero-kicker { display: flex; gap: 14px; align-items: center; margin-bottom: 22px; font-size: 12px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--clay); font-weight: 600; }
+        .hero-kicker::before { content: ""; width: 44px; height: 1px; background: var(--clay); }
+        .hero h1 {
+            margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 400;
+            font-size: clamp(60px, 10.5vw, 160px); line-height: .92; letter-spacing: -3px;
+        }
+        .hero h1 em { display: block; color: var(--clay); font-style: italic; font-weight: 400; padding-left: 8%; }
+        .hero-note { max-width: 440px; margin: 34px 0 40px; color: var(--soft); font-size: 17px; line-height: 1.75; }
+        .hero-cta { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-bottom: 56px; }
+        .btn-solid { display: inline-block; padding: 16px 32px; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; transition: background .2s; }
+        .btn-solid:hover { background: var(--clay); color: #fff; }
+        .link-under { font-size: 13px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
+        .link-under:hover { color: var(--clay); border-color: var(--clay); }
+
+        .hero-art { position: relative; align-self: stretch; min-height: 460px; }
+        .hero-arch { position: absolute; inset: 0 0 0 0; overflow: hidden; border-radius: 999px 999px 0 0; background: var(--forest); }
+        .hero-arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero-arch .fallback { height: 100%; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--paper); background: radial-gradient(circle at 50% 35%, rgba(199,154,59,.22), transparent 48%), linear-gradient(145deg, #28563b, #142c20); font-family: 'Fraunces', serif; font-size: 38px; font-style: italic; }
+        .hero-arch .fallback small { display: inline-block; margin-top: 12px; color: var(--gold); font-family: 'Inter', sans-serif; font-size: 11px; font-style: normal; letter-spacing: 2px; text-transform: uppercase; }
+        .hero-tag { position: absolute; left: -26px; bottom: 36px; padding: 10px 16px; background: var(--gold); color: var(--ink); font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; transform: rotate(-4deg); }
+
+        /* ---- Marquee ---- */
+        .marquee { overflow: hidden; background: var(--forest); color: var(--paper); border-bottom: 1px solid var(--ink); }
+        .marquee-track { display: flex; width: max-content; animation: slide 32s linear infinite; }
+        .marquee-track span { padding: 16px 28px; font-family: 'Fraunces', serif; font-size: 22px; font-style: italic; white-space: nowrap; }
+        .marquee-track span::after { content: "✦"; margin-left: 56px; color: var(--gold); font-style: normal; font-size: 16px; }
+        @keyframes slide { to { transform: translateX(-50%); } }
+
+        /* ---- Products ---- */
+        .section { padding: 96px 0; }
+        .sec-head { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: end; margin-bottom: 56px; border-bottom: 1px solid var(--ink); padding-bottom: 22px; }
+        .sec-head .no { font-family: 'Fraunces', serif; font-size: 18px; color: var(--clay); font-style: italic; }
+        .sec-head h2 { margin: 0; font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(36px, 5vw, 68px); line-height: 1; letter-spacing: -1.5px; }
+
+        .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 36px; }
+        .item { position: relative; min-width: 0; }
+        .item-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #e6dcc3; }
+        .item-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
+        .item:hover .item-img img { transform: scale(1.05); }
+        .ph { height: 100%; display: grid; place-items: center; font-family: 'Fraunces', serif; font-style: italic; font-size: 22px; color: var(--soft); }
+        .idx { position: absolute; top: 14px; left: 16px; font-family: 'Fraunces', serif; font-style: italic; font-size: 20px; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+        .stock { position: absolute; bottom: 0; left: 0; padding: 6px 14px; background: var(--ink); color: var(--paper); font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; }
+        .stock.low { background: var(--gold); color: var(--ink); }
+        .item-body { padding-top: 18px; }
+        .item-cat { font-size: 11px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--clay); font-weight: 600; }
+        .item h3 { margin: 6px 0 12px; font-family: 'Fraunces', serif; font-weight: 600; font-size: 26px; line-height: 1.15; letter-spacing: -.4px; }
+        .item a:hover h3 { color: var(--clay); }
+        .item-row { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+        .price { font-family: 'Fraunces', serif; font-size: 24px; }
+        .wt { font-size: 13px; color: var(--soft); }
+        .item-act { display: flex; gap: 22px; align-items: center; padding-top: 14px; }
+        .item-act form { margin: 0; }
+        .add { padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; cursor: pointer; }
+        .add:hover { color: var(--clay); border-color: var(--clay); }
+        .add:disabled { color: var(--soft); border-color: var(--hair); cursor: not-allowed; }
+        .more { font-size: 13px; color: var(--soft); }
+        .more:hover { color: var(--clay); }
+        .empty { padding: 70px 20px; text-align: center; border: 1px solid var(--hair); color: var(--soft); }
+
+        /* ---- Story ---- */
+        .story { background: var(--forest); color: var(--paper); position: relative; overflow: hidden; }
+        .story-big { font-family: 'Fraunces', serif; font-style: italic; font-size: clamp(70px, 16vw, 250px); line-height: .85; letter-spacing: -6px; color: transparent; -webkit-text-stroke: 1px rgba(243, 236, 220, .35); white-space: nowrap; margin-bottom: 40px; }
+        .story-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+        .story h2 { margin: 0; font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(30px, 4vw, 52px); line-height: 1.1; }
+        .story h2 em { color: var(--gold); }
+        .story p { margin: 0 0 18px; font-size: 17px; line-height: 1.85; color: rgba(243, 236, 220, .82); }
+
+        /* ---- Steps ---- */
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+        .step { padding: 34px 30px 10px 0; }
+        .step + .step { padding-left: 30px; border-left: 1px solid var(--hair); }
+        .step b { display: block; font-family: 'Fraunces', serif; font-style: italic; font-weight: 400; font-size: 54px; line-height: 1; color: var(--clay); }
+        .step h3 { margin: 14px 0 6px; font-family: 'Fraunces', serif; font-size: 24px; font-weight: 600; }
+        .step p { margin: 0; color: var(--soft); max-width: 300px; }
+
+        /* ---- Newsletter ---- */
+        .news { border-top: 1px solid var(--ink); }
+        .news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 72px 0; }
+        .news h2 { margin: 0; font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(30px, 4vw, 50px); line-height: 1.05; }
+        .news form { display: flex; border-bottom: 1px solid var(--ink); }
+        .news input { flex: 1; min-width: 0; padding: 16px 0; border: 0; background: transparent; font: inherit; font-size: 17px; color: var(--ink); }
+        .news input:focus { outline: none; }
+        .news button { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; cursor: pointer; }
+        .news button:hover { color: var(--clay); }
+        #nlNote { display: none; margin-top: 12px; font-size: 14px; color: var(--clay); }
+
+        @media (max-width: 960px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 20px; padding-top: 40px; }
+            .hero-art { min-height: 380px; max-width: 360px; margin: 0 auto; width: 100%; }
+            .hero-tag { left: 8px; }
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 22px; }
+            .story-cols, .news-grid { grid-template-columns: 1fr; gap: 28px; }
+            .steps { grid-template-columns: 1fr; }
+            .step, .step + .step { padding: 26px 0; border-left: 0; border-bottom: 1px solid var(--hair); }
+            .section { padding: 64px 0; }
+            .sec-head { grid-template-columns: 1fr; gap: 6px; }
+        }
+        @media (max-width: 560px) {
+            .wrap { padding: 0 18px; }
+            .topline { padding: 9px 18px; font-size: 10px; letter-spacing: 1.4px; }
+            .topline span:last-child { display: none; }
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
+            .item h3 { font-size: 20px; }
+            .item-act { gap: 12px; flex-wrap: wrap; }
+            .hero h1 { letter-spacing: -1.5px; }
+            .item h3 { font-size: 23px; }
+            .story-big { letter-spacing: -3px; }
+        }
+        /* ---- Refined scale: calmer typography, tighter spacing, smaller imagery ---- */
+        .hero-grid {
+            grid-template-columns: minmax(0, 1.15fr) minmax(260px, .65fr);
+            gap: 34px;
+            padding-top: 42px;
+        }
+        .hero h1 {
+            font-size: clamp(48px, 6.2vw, 104px);
+            line-height: .98;
+            letter-spacing: -2px;
+        }
+        .hero-note { margin: 24px 0 28px; font-size: 15px; line-height: 1.7; }
+        .hero-cta { gap: 16px; margin-bottom: 40px; }
+        .btn-solid { padding: 13px 24px; font-size: 12px; }
+        .link-under { font-size: 12px; }
+        .hero-art { min-height: 360px; }
+        .hero-tag { bottom: 26px; padding: 8px 13px; font-size: 10px; }
+        .marquee-track span { padding: 12px 22px; font-size: 18px; }
+        .marquee-track span::after { margin-left: 38px; }
+        .section { padding: 72px 0; }
+        .sec-head { gap: 26px; margin-bottom: 38px; padding-bottom: 18px; }
+        .sec-head h2 { font-size: clamp(32px, 4vw, 52px); }
+        .grid {
+            grid-template-columns: repeat(auto-fill, minmax(240px, 320px));
+            justify-content: start;
+            gap: 42px 28px;
+        }
+        .item-img { aspect-ratio: 1 / 1; max-height: 300px; }
+        .item-body { padding-top: 14px; }
+        .item h3 { font-size: 22px; }
+        .price { font-size: 21px; }
+        .item-row { padding: 9px 0; }
+        .item-act { gap: 16px; padding-top: 12px; }
+        .add, .more { font-size: 12px; }
+        .story-big { font-size: clamp(58px, 10vw, 150px); letter-spacing: -4px; margin-bottom: 30px; }
+        .story-cols { gap: 42px; }
+        .story h2 { font-size: clamp(28px, 3.2vw, 42px); }
+        .story p { font-size: 15px; line-height: 1.75; }
+        .step { padding-top: 26px; }
+        .step b { font-size: 44px; }
+        .step h3 { font-size: 21px; }
+        .step p { font-size: 14px; }
+        .news-grid { gap: 36px; padding: 56px 0; }
+        .news h2 { font-size: clamp(26px, 3.2vw, 40px); }
+        .news input { padding: 12px 0; font-size: 15px; }
+
+        @media (max-width: 960px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 22px; padding-top: 34px; }
+            .hero-art { min-height: 320px; max-width: 320px; }
+            .hero h1 { font-size: clamp(48px, 8vw, 76px); }
+            .section { padding: 54px 0; }
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 20px; }
+            .item-img { max-height: none; }
+            .story-cols, .news-grid { gap: 24px; }
+        }
+        @media (max-width: 560px) {
+            .wrap { padding: 0 16px; }
+            .hero h1 { font-size: clamp(42px, 11vw, 58px); letter-spacing: -1.5px; }
+            .hero-note { font-size: 14px; }
+            .hero-art { min-height: 280px; max-width: 280px; }
+            .hero-cta { margin-bottom: 30px; }
+            .btn-solid { padding: 12px 18px; }
+            .sec-head { margin-bottom: 26px; }
+            .sec-head h2 { font-size: 34px; }
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+            .item-img { aspect-ratio: 1 / 1; }
+            .item h3 { font-size: 18px; }
+            .price { font-size: 18px; }
+            .wt { font-size: 11px; }
+            .item-act { gap: 10px; }
+            .add, .more { font-size: 10px; letter-spacing: .7px; }
+            .story-big { font-size: clamp(52px, 13vw, 82px); white-space: normal; }
+            .story h2 { font-size: 28px; }
+            .story p { font-size: 14px; }
+            .step b { font-size: 38px; }
+            .step h3 { font-size: 20px; }
+            .news-grid { padding: 42px 0; }
+            .news h2 { font-size: 30px; }
+            .news input { font-size: 14px; }
+            .news button { font-size: 11px; letter-spacing: .8px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-track { animation: none; }
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
+        }
+		
+		/* Product collection - compact responsive layout */
+		#products .grid {
+		    display: grid;
+		    grid-template-columns: repeat(4, minmax(0, 1fr));
+		    gap: 32px 24px;
+		    align-items: start;
+		}
+
+		#products .item {
+		    width: 100%;
+		    min-width: 0;
+		}
+
+		#products .item-img {
+		    width: 100%;
+		    aspect-ratio: 4 / 3;
+		    max-height: 230px;
+		}
+
+		#products .item-img img {
+		    width: 100%;
+		    height: 100%;
+		    object-fit: cover;
+		}
+
+		#products .item-body {
+		    padding-top: 12px;
+		}
+
+		#products .item h3 {
+		    font-size: 20px;
+		    margin: 5px 0 9px;
+		}
+
+		#products .price {
+		    font-size: 19px;
+		}
+
+		@media (max-width: 960px) {
+		    #products .grid {
+		        grid-template-columns: repeat(3, minmax(0, 1fr));
+		    }
+		}
+
+		@media (max-width: 700px) {
+		    #products .grid {
+		        grid-template-columns: repeat(2, minmax(0, 1fr));
+		        gap: 26px 14px;
+		    }
+		}
+
+		@media (max-width: 450px) {
+		    #products .grid {
+		        grid-template-columns: 1fr;
+		    }
+		}
+    </style>
+</head>
+
+<body>
+
+<div th:replace="~{customer/fragments/header :: header}"></div>
+
+<div class="topline"><span>Gavai Swad · Homemade food</span><span>Asli swad, ghar jaisa</span></div>
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero" th:with="hero=${(products != null and !products.isEmpty()) ? products.get(0) : null}">
+        <div class="wrap hero-grid">
+            <div>
+                <div class="hero-kicker">Rooted in tradition</div>
+                <h1>Asli swad,<em>ghar jaisa.</em></h1>
+                <p class="hero-note">
+                    The taste of traditional homemade food, brought to your table.
+                    Familiar flavours, made with care.
+                </p>
+                <div class="hero-cta">
+                    <a th:href="@{/#products}" class="btn-solid">Shop the collection</a>
+                    <a th:href="@{/#story}" class="link-under">Read our story</a>
+                </div>
+            </div>
+
+            <div class="hero-art">
+                <div class="hero-arch">
+                    <img th:if="${hero != null and (hero.productImageLg != null or hero.productImageSm != null)}"
+                         th:src="@{'/uploads/' + ${hero.productImageLg != null ? hero.productImageLg : hero.productImageSm}}"
+                         th:alt="${hero.productName != null ? hero.productName : 'Gavai Swad homemade food'}"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+                    <div class="fallback"
+                         th:style="${hero != null and (hero.productImageLg != null or hero.productImageSm != null)} ? 'display:none' : 'display:grid'">
+                        <span>Ghar jaisa swad<br><small>Made with love</small></span>
+                    </div>
+                </div>
+                <div class="hero-tag">Made with love</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>Homemade taste</span><span>Traditional flavours</span><span>Made with care</span><span>Ghar jaisa swad</span>
+            <span>Homemade taste</span><span>Traditional flavours</span><span>Made with care</span><span>Ghar jaisa swad</span>
+        </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <section class="section" id="products">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="no">No. 01</div>
+                <h2>The collection</h2>
+            </div>
+
+            <div class="grid" th:if="${products != null and !products.isEmpty()}">
+                <article class="item"
+                         th:each="product, st : ${products}"
+                         th:if="${product.productStatus == 'Active'}"
+                         th:with="qty=${product.productQty != null ? product.productQty : 0},
+                                  soldOut=${(product.productQty == null or product.productQty &lt; 1)}">
+
+                    <a class="item-img" th:href="@{/product/{id}(id=${product.productId})}"
+                       th:attr="aria-label=${product.productName}">
+                        <img th:if="${product.productImageSm != null}"
+                             th:src="@{'/uploads/' + ${product.productImageSm}}"
+                             th:alt="${product.productName}" loading="lazy"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+                        <div class="ph" th:style="${product.productImageSm != null} ? 'display:none' : 'display:grid'">Gavai Swad</div>
+                        <span class="idx" th:text="${st.count &lt; 10 ? '0' + st.count : st.count}">01</span>
+                        <span class="stock" th:if="${soldOut}">Sold out</span>
+                        <span class="stock low" th:if="${!soldOut and qty &lt;= 5}">Few left</span>
+                    </a>
+
+                    <div class="item-body">
+                        <div class="item-cat" th:if="${product.category != null}" th:text="${product.category.catName}">Category</div>
+                        <a th:href="@{/product/{id}(id=${product.productId})}">
+                            <h3 th:text="${product.productName}">Product</h3>
+                        </a>
+
+                        <div class="item-row">
+                            <span class="price">₹<span th:text="${product.productSellingPrice != null ? #numbers.formatDecimal(product.productSellingPrice, 1, 2) : '0.00'}">0</span></span>
+                            <span class="wt" th:if="${product.productWeight != null}">
+                                <span th:text="${product.productWeight % 1 == 0 ? #numbers.formatInteger(product.productWeight, 1) : product.productWeight}"></span>
+                                <span th:text="${product.productWeightType}"></span>
+                            </span>
+                        </div>
+
+                        <div class="item-act">
+                            <form th:action="@{/cart/add/{id}(id=${product.productId})}" method="post">
+                                <button type="submit" class="add" th:disabled="${soldOut}"
+                                        th:text="${soldOut} ? 'Unavailable' : 'Add to cart'">Add to cart</button>
+                            </form>
+                            <a class="more" th:href="@{/product/{id}(id=${product.productId})}">Details &rarr;</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="empty" th:if="${products == null or products.isEmpty()}">
+                <h3 class="display">No products yet</h3>
+                <p class="mb-0">Please check back soon.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="section story" id="story">
+        <div class="wrap">
+            <div class="story-big" aria-hidden="true">Ghar jaisa</div>
+            <div class="story-cols">
+                <h2>The food of a home kitchen, <em>made with care.</em></h2>
+                <div>
+                    <p>Gavai Swad is built on one simple idea: food made the traditional way, in the spirit of a home kitchen, tastes better.</p>
+                    <p>We bring authentic flavours to your table so every meal feels familiar, warm and trustworthy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="no">No. 02</div>
+                <h2>Easy to order</h2>
+            </div>
+            <div class="steps">
+                <div class="step"><b>1</b><h3>Browse</h3><p>Explore the Gavai Swad collection and open any product for details.</p></div>
+                <div class="step"><b>2</b><h3>Add to cart</h3><p>Choose your quantities and review everything in your cart.</p></div>
+                <div class="step"><b>3</b><h3>Place your order</h3><p>Enter your delivery address, confirm, and track it in My Orders.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER (design only) -->
+    <section class="news">
+        <div class="wrap news-grid">
+            <h2>Hear about new flavours first.</h2>
+            <div>
+                <form id="nl" novalidate>
+                    <input type="email" placeholder="Your email address" aria-label="Email address" autocomplete="email">
+                    <button type="submit">Subscribe &rarr;</button>
+                </form>
+                <div id="nlNote" role="status"></div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<div th:replace="~{customer/fragments/footer :: footer}"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Newsletter is a visual placeholder until a real subscription endpoint is connected.
+    const newsletterForm = document.getElementById('nl');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const note = document.getElementById('nlNote');
+            note.textContent = 'Newsletter sign-up is coming soon. No email has been saved.';
+            note.style.display = 'block';
+        });
+    }
+</script>
+</body>
+</html>
