@@ -1,46 +1,38 @@
-HELP.md
-target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+# Build output
+/target/
+/build/
 
-### STS ###
-.apt_generated
+# IDE metadata
 .classpath
-.factorypath
 .project
-.settings
-.springBeans
-.sts4-cache
-
-### IntelliJ IDEA ###
-.idea
-*.iws
+.settings/
+.sts4-cache/
+.factorypath
+.apt_generated/
+.idea/
 *.iml
-*.ipr
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### VS Code ###
+*.iws
 .vscode/
-src.zip
-# Local credentials and environment files
+
+# Local environment and secrets
 .env
 .env.*
 !.env.example
-*.log
-*.sql
-*.dump
-.DS_Store
 
-# Razorpay secret files
+# Logs, dumps and local machine files
+*.log
+*.dump
+*.bak
+.DS_Store
+Thumbs.db
+
+# Temporary archives
+*.zip
+
+# Local payment credential exports and key material
 rzp-key.csv
 **/rzp-key.csv
+*.pem
+*.p12
+*.jks
+secrets/

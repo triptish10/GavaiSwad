@@ -1,70 +1,256 @@
-# Gavai Swad – E-Commerce Web Application
+<div align="center">
 
-A Java Spring Boot + Thymeleaf + MySQL e-commerce application for Gavai Swad Agro Products.
+# Gavai Swad — Online Store & Admin Management System
 
-## Technology Stack
-- Java 21
-- Spring Boot 4.1.x (see `pom.xml`)
-- Spring MVC and Thymeleaf
-- Spring Data JPA / Hibernate
-- MySQL
-- HTML5, CSS3, JavaScript and Bootstrap 5
-- Maven
+**A full-stack e-commerce application for traditional homemade food and agro products.**
 
-## Main Modules
-### Customer
-- Customer registration with BCrypt password hashing
-- Customer login/logout using an HTTP session
-- Product catalogue, product details and keyword search
-- Shopping cart with quantity updates and stock validation
-- Checkout with delivery-address validation
-- Order confirmation and order history
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Railway-7B2CF5?logo=railway&logoColor=white)](https://gavaiswad-production.up.railway.app/)
+[![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.0-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Thymeleaf](https://img.shields.io/badge/View-Thymeleaf-005F0F?logo=thymeleaf&logoColor=white)](https://www.thymeleaf.org/)
 
-### Administrator
-- Admin login using environment-configured credentials
-- Central interceptor protecting `/admin/**` routes
-- Dashboard with live counts for categories, brands, products and orders
-- Category, brand and product management
-- Product image upload (JPG, PNG, WEBP; 5 MB per file by default)
-- Order listing and status updates
+[Live Storefront](https://gavaiswad-production.up.railway.app/) · [GitHub Repository](https://github.com/triptish10/GavaiSwad)
 
-### Order and Inventory
-- Checkout creates an order and immutable order-item rows
-- Unit price and subtotal are stored at purchase time
-- Stock is checked and reduced in the same database transaction
-- Cancelling an order restores the sold quantity once
+</div>
 
-## Local Setup
-1. Install JDK 21 and MySQL.
-2. Create a database named `ecommerce`.
-3. Confirm the MySQL port. The default connection in this project is port `3307`; set `DB_URL` if yours differs.
-4. Set the following environment variables before running:
-   - `ADMIN_EMAIL` – administrator email
-   - `ADMIN_PASSWORD` – administrator password
-   - Optional: `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `UPLOAD_DIR`
-5. Import the Maven project into Spring Tools Suite / IntelliJ.
-6. Run `ProductApp2Application.java` as a Spring Boot application.
-7. Open `http://localhost:8080/` for the storefront.
-8. Open `http://localhost:8080/admin/login` for admin access.
+![Gavai Swad storefront](docs/screenshots/storefront-homepage.jpg)
 
-Do not put real credentials in source control. `spring.jpa.hibernate.ddl-auto=update` is used for the local learning project; production deployments should use managed schema migrations and backups.
+## Overview
 
-## Interview Demo Flow
-1. Open the storefront and search for a product.
-2. Register or log in as a customer.
-3. Browse product details and add a product to the cart.
-4. Increase/decrease quantity and show stock validation.
-5. Checkout using a valid delivery address and place the order.
-6. Open My Orders and show the persisted order items and status.
-7. Log out and open `/admin/product/show` directly to show that the interceptor redirects to admin login.
-8. Log in as admin, show the dashboard counts, categories, brands, products and orders.
-9. Update an order status and show the updated status in My Orders.
+Gavai Swad is a full-stack online shopping application for a traditional food and agro-products storefront. It brings together a customer-facing shopping experience and an administrator portal for managing the catalogue and customer orders.
 
-## Important Scope Notes
-- No payment gateway is currently integrated. Orders in this build are recorded as placed; they are not online payments.
-- External courier tracking, email/SMS notifications, reviews and production deployment are not included in the verified local flow.
-- Product uploads are written to the configured local directory. A deployed instance should use persistent object storage or a durable volume.
-- Admin authentication uses environment-configured credentials for this learning project. A production system should use a proper identity store, password hashing, role management, CSRF protection and audited authorization.
+The application uses Java 21, Spring Boot 4.1.0, Spring MVC, Thymeleaf, Spring Data JPA/Hibernate and MySQL. The current demo is deployed on Railway.
 
-## Build
-Use `./mvnw test` or `./mvnw package` (Windows: `mvnw.cmd test` / `mvnw.cmd package`). The build requires Maven dependencies to be available from Maven Central or the local Maven cache.
+## Features
+
+### Customer storefront
+- Responsive storefront and product catalogue with category browsing and product detail pages.
+- Keyword-based product search.
+- Customer registration, login and session-based account access.
+- Shopping cart with quantity updates and item removal.
+- Checkout with delivery details, stock validation and order placement.
+- Order confirmation and customer order history.
+
+### Admin portal
+- Admin login configured through environment variables.
+- An MVC interceptor protects `/admin/**` routes and redirects unauthenticated requests to the admin login page.
+- Dashboard overview for category, brand, product and order counts.
+- Category, brand and product management, including product image uploads.
+- Order listing and order-status management.
+
+### Payments and inventory
+- Razorpay order-creation and payment-verification endpoints are present in the codebase. Razorpay Test Mode credentials are required to exercise this flow; a successful live payment has **not** been claimed as verified.
+- Checkout logic validates available stock, stores order-item price snapshots and updates inventory as part of order processing.
+
+## Live demo
+
+- Storefront: <https://gavaiswad-production.up.railway.app/>
+- Admin login page: <https://gavaiswad-production.up.railway.app/admin/login>
+
+The admin page requires credentials configured by the project owner. Do not share or publish admin credentials.
+
+## Screenshots
+
+### Customer experience
+
+| Storefront | Product catalogue |
+|---|---|
+| ![Storefront](docs/screenshots/storefront-homepage.jpg) | ![Product catalogue](docs/screenshots/product-catalog.jpg) |
+
+| Shopping cart |
+|---|
+| ![Shopping cart](docs/screenshots/shopping-cart.jpg) |
+
+### Admin experience
+
+| Admin login | Admin dashboard |
+|---|---|
+| ![Admin login](docs/screenshots/admin-login.jpg) | ![Admin dashboard](docs/screenshots/admin-dashboard.jpg) |
+
+| Category management | Product management |
+|---|---|
+| ![Category management](docs/screenshots/category-management.jpg) | ![Product management](docs/screenshots/product-management.jpg) |
+
+| Order management |
+|---|
+| ![Order management](docs/screenshots/order-management.jpg) |
+
+*Screenshots are from the deployed application. Personal account and delivery details have been obscured for privacy.*
+
+## Technology stack
+
+| Layer | Technologies |
+|---|---|
+| Language | Java 21 |
+| Backend | Spring Boot 4.1.0, Spring MVC |
+| View layer | Thymeleaf, HTML5, CSS3, JavaScript, Bootstrap |
+| Persistence | Spring Data JPA, Hibernate |
+| Database | MySQL |
+| Authentication | HTTP sessions, BCrypt for customer passwords, environment-configured admin credentials |
+| Payments | Razorpay Java SDK (Test Mode configuration required) |
+| Build | Maven Wrapper |
+| Hosting | Railway |
+
+## Application architecture
+
+```mermaid
+flowchart LR
+    C[Customer Browser] --> MVC[Spring MVC and Thymeleaf]
+    A[Admin Browser] --> MVC
+    MVC --> CTRL[Controllers]
+    CTRL --> SVC[Service Layer]
+    SVC --> REPO[Spring Data JPA Repositories]
+    REPO --> DB[(MySQL Database)]
+    CTRL --> IMG[Product Image Storage]
+    CTRL --> PAY[Razorpay API - optional]
+```
+
+### Main source structure
+
+```text
+src/main/java/com/softpro/GavaiSwad/
+├── config/         # MVC configuration
+├── controller/     # Customer, admin, product, cart, order and payment routes
+├── helper/         # Shared helpers
+├── model/entity/   # JPA entities
+├── repository/     # Spring Data repositories
+├── security/       # Admin route interceptor
+└── service/        # Application and business logic
+
+src/main/resources/
+├── templates/
+│   ├── admin/      # Admin pages and reusable fragments
+│   └── customer/   # Storefront, account, cart and checkout pages
+├── static/         # CSS, JavaScript and bundled product assets
+└── application.properties
+```
+
+For route notes, setup diagrams and additional context, see [`docs/PROJECT_OVERVIEW.md`](docs/PROJECT_OVERVIEW.md).
+
+## Run locally
+
+### Prerequisites
+- JDK 21
+- MySQL Server
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/triptish10/GavaiSwad.git
+cd GavaiSwad
+```
+
+### 2. Create the database
+
+```sql
+CREATE DATABASE ecommerce;
+```
+
+The current local default JDBC URL uses MySQL on port `3307`. Change `DB_URL` if your MySQL server uses a different port.
+
+### 3. Configure environment variables
+
+Use [`.env.example`](.env.example) as a reference. Spring Boot does not automatically load a plain `.env` file; configure these values in your terminal, operating-system environment, or IDE Run Configuration.
+
+**Windows PowerShell**
+
+```powershell
+$env:DB_URL="jdbc:mysql://localhost:3307/ecommerce?useSSL=false&serverTimezone=UTC"
+$env:DB_USERNAME="root"
+$env:DB_PASSWORD="your_mysql_password"
+$env:ADMIN_EMAIL="admin@example.com"
+$env:ADMIN_PASSWORD="use-a-long-unique-password"
+# Optional: $env:UPLOAD_DIR="src/main/resources/static/uploads"
+# Optional Razorpay Test Mode keys:
+# $env:RAZORPAY_KEY_ID="rzp_test_xxxxx"
+# $env:RAZORPAY_KEY_SECRET="your_test_secret"
+```
+
+**macOS / Linux**
+
+```bash
+export DB_URL="jdbc:mysql://localhost:3307/ecommerce?useSSL=false&serverTimezone=UTC"
+export DB_USERNAME="root"
+export DB_PASSWORD="your_mysql_password"
+export ADMIN_EMAIL="admin@example.com"
+export ADMIN_PASSWORD="use-a-long-unique-password"
+```
+
+### 4. Run the application
+
+Windows:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+macOS / Linux:
+
+```bash
+./mvnw spring-boot:run
+```
+
+### 5. Open the application
+
+- Storefront: `http://localhost:8080/`
+- Admin login: `http://localhost:8080/admin/login`
+
+## Configuration reference
+
+| Variable | Required | Purpose |
+|---|---:|---|
+| `DB_URL` | Yes | JDBC URL for the MySQL database |
+| `DB_USERNAME` | Yes | MySQL username |
+| `DB_PASSWORD` | Yes | MySQL password |
+| `ADMIN_EMAIL` | Yes for admin access | Admin login email |
+| `ADMIN_PASSWORD` | Yes for admin access | Admin login password |
+| `UPLOAD_DIR` | Recommended for persistent uploads | Writable directory for uploaded product images |
+| `RAZORPAY_KEY_ID` | Optional | Razorpay Test Mode key ID |
+| `RAZORPAY_KEY_SECRET` | Optional | Razorpay Test Mode key secret; server-side only |
+
+Never commit real passwords, API keys, database exports or customer records.
+
+## Manual verification snapshot
+
+The following workflows were manually exercised against the deployed demo during December 2026. This is a manual verification snapshot, not a claim of comprehensive automated test coverage.
+
+| Area | Observed result |
+|---|---|
+| Storefront and product catalogue | Loads and displays Mango Pickle, Green Chilli Pickle and Jaggery |
+| Product search and detail page | Tested successfully |
+| Customer registration and login | Tested successfully |
+| Shopping cart | Add-to-cart and cart display observed |
+| Admin login and dashboard | Login works; dashboard shows category, brand, product and order counts |
+| Admin catalogue | Category and product lists display the added records |
+| Order management | Test order is displayed in the admin order view |
+| Razorpay live payment | Not verified; configure and test with Razorpay Test Mode first |
+
+See [`docs/TESTING.md`](docs/TESTING.md) for the verification notes and remaining checks.
+
+## Deployment
+
+The current demo is hosted on Railway. See [`docs/DEPLOYMENT_RAILWAY.md`](docs/DEPLOYMENT_RAILWAY.md) for environment-variable and storage guidance.
+
+## Known limitations and production notes
+
+- The current project uses `spring.jpa.hibernate.ddl-auto=update` for development convenience. Use reviewed database migrations and backups for production operations.
+- Product uploads need a durable Railway Volume or external object storage if uploaded files must survive container replacement or redeployment.
+- Admin credentials are supplied through environment variables. A production system should use a dedicated identity store, hashed admin credentials, role-based permissions, CSRF protection and audit logging.
+- Configure and test Razorpay Test Mode before attempting real payments. Do not publish secret keys.
+- Automated test coverage is limited; run the Maven test suite and manually validate customer/admin workflows before accepting changes.
+
+## Repository ownership and visibility
+
+This application was developed in an internship/client-project context. The repository currently has no open-source license. Confirm that the relevant organisation/client owner has approved public source-code sharing before changing the repository from **Private** to **Public** or redistributing source code and product assets. See [`docs/LICENSE_AND_OWNERSHIP_NOTE.md`](docs/LICENSE_AND_OWNERSHIP_NOTE.md).
+
+---
+
+<div align="center">
+
+**Gavai Swad** · *Asli Swad, Ghar Jaisa*
+
+[Live Website](https://gavaiswad-production.up.railway.app/) · [GitHub Repository](https://github.com/triptish10/GavaiSwad)
+
+</div>
