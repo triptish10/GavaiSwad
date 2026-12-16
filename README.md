@@ -18,9 +18,21 @@
 
 ## Overview
 
-Gavai Swad is a full-stack online shopping application for a traditional food and agro-products storefront. It brings together a customer-facing shopping experience and an administrator portal for managing the catalogue and customer orders.
+Gavai Swad is a full-stack e-commerce web application designed to bring traditional homemade food and agro-based products online.
 
-The application uses Java 21, Spring Boot 4.1.0, Spring MVC, Thymeleaf, Spring Data JPA/Hibernate and MySQL. The current demo is deployed on Railway.
+The platform provides a seamless shopping experience for customers and a dedicated admin dashboard for managing products, categories, brands, inventory and customer orders.
+
+Built using Java, Spring Boot, Spring MVC, Thymeleaf, Spring Data JPA, Hibernate and MySQL, the application demonstrates full-stack development, database integration, authentication and e-commerce workflows.
+
+## Project Highlights
+
+- Full-stack e-commerce application with customer and admin modules.
+- Secure customer authentication with BCrypt password hashing.
+- Product catalogue with category-based browsing and search.
+- Shopping cart, checkout and order management.
+- Admin dashboard for managing products, categories and brands.
+- Inventory validation and stock updates during order processing.
+- Razorpay payment integration endpoints with Test Mode configuration.
 
 ## Features
 
@@ -241,9 +253,6 @@ The current demo is hosted on Railway. See [`docs/DEPLOYMENT_RAILWAY.md`](docs/D
 - Configure and test Razorpay Test Mode before attempting real payments. Do not publish secret keys.
 - Automated test coverage is limited; run the Maven test suite and manually validate customer/admin workflows before accepting changes.
 
-## Repository ownership and visibility
-
-This application was developed in an internship/client-project context. The repository currently has no open-source license. Confirm that the relevant organisation/client owner has approved public source-code sharing before changing the repository from **Private** to **Public** or redistributing source code and product assets. See [`docs/LICENSE_AND_OWNERSHIP_NOTE.md`](docs/LICENSE_AND_OWNERSHIP_NOTE.md).
 
 ---
 
